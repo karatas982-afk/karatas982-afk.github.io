@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.semt.app",
+    "sha256_cert_fingerprints": ["84:5F:B6:45:37:B1:24:01:02:06:64:99:33:B6:74:06:1B:9C:03:61:58:3B:CA:6D:B2:13:1B:8D:AA:D6:3C:1A"]
+  }
+}]

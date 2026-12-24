@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinara · Mekan</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230B7F86'/%3E%3Cstop offset='1' stop-color='%231F4E8C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='108' height='108' rx='26' fill='url(%23g)'/%3E%3Cpath fill='%23fff' d='M54,25c-11.9,0 -21.5,9.4 -21.5,21.1c0,15.8 21.5,36.4 21.5,36.4s21.5,-20.6 21.5,-36.4C75.5,34.4 65.9,25 54,25z'/%3E%3Ccircle cx='54' cy='46.5' r='8.5' fill='%23EE8A2A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root { --teal:#0B7F86; --navy:#1F4E8C; --orange:#EE8A2A; --ink:#13202B; --soft:#5A6878; --bg:#F3F6F7; --card:#fff; --line:#E1E7EA; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#EEF3F5; --soft:#A2B0BB; --bg:#0C1622; --card:#152230; --line:#22344A; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  a { color: var(--teal); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 18px 0; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:23px; text-decoration:none; color:var(--ink); letter-spacing:-0.02em; }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:16px; font-weight:700; font-size:17px; text-decoration:none; border:0; cursor:pointer; }
+  .btn.main { background: var(--teal); color:#fff; box-shadow: 0 12px 26px -12px rgba(11,127,134,.7); }
+  .btn.alt { background: var(--card); color: var(--ink); border:1px solid var(--line); }
+  .muted { color: var(--soft); font-size: 14px; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 24px; padding: 22px; }
+  footer { padding: 30px 0 50px; color: var(--soft); font-size: 14px; border-top:1px solid var(--line); margin-top: 20px; }
+  footer a { margin-right: 16px; }
+  .box { max-width: 560px; margin: 10px auto 40px; }
+  h1 { font-size: 30px; letter-spacing:-0.02em; margin: 4px 0 4px; }
+  .cat { color: var(--soft); font-weight: 600; }
+  .stars { color: var(--orange); font-weight: 700; }
+  #map { height: 260px; border-radius: 18px; margin: 16px 0; border:1px solid var(--line); }
+  .stack { display:grid; gap:10px; margin-top: 8px; }
+  .btn { justify-content:center; }
+</style>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="/"><svg width="40" height="40" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B7F86"/><stop offset="1" stop-color="#1F4E8C"/></linearGradient></defs><rect width="108" height="108" rx="26" fill="url(#lg)"/><path fill="#fff" d="M54,25c-11.9,0 -21.5,9.4 -21.5,21.1c0,15.8 21.5,36.4 21.5,36.4s21.5,-20.6 21.5,-36.4C75.5,34.4 65.9,25 54,25z"/><circle cx="54" cy="46.5" r="8.5" fill="#EE8A2A"/></svg> Pinara</a></header>
+<main class="wrap">
+  <div class="box card" id="card">
+    <p class="muted" id="state">Yükleniyor…</p>
+  </div>
+</main>
+<footer class="wrap">
+  <a href="/gizlilik.html">Gizlilik politikası</a>
+  <a href="/kosullar.html">Kullanım koşulları</a>
+  <a href="mailto:karatas982@gmail.com">İletişim: karatas982@gmail.com</a>
+  <p>© 2026 Pinara</p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+  var SUPA = "https://kjndwphlttuizwrrcnyp.supabase.co";
+  var KEY = "sb_publishable_mLGvLED6jyyYTE1Auw3j0g_iT8a_c6m"; // public key, made for apps and web pages
+  var APK = "https://github.com/karatas982-afk/karatas982-afk.github.io/releases/latest/download/Pinara.apk";
+  var CATS = { KAHVE: ["☕", "Kahve"], YEMEK: ["🍽️", "Yemek"], PARK: ["🌳", "Park"], MANZARA: ["🌅", "Manzara"], GECE: ["🌙", "Gece"], KULTUR: ["🏛️", "Kültür"], ALISVERIS: ["🛍️", "Alışveriş"] };
+  var id = (new URLSearchParams(location.search).get("id") || "").toLowerCase();
+  var card = document.getElementById("card");
+  function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+  function openLink() {
+    return /Android/i.test(navigator.userAgent) ? "intent://m?id=" + id + "#Intent;scheme=pinara;package=com.semt.app;end" : "pinara://m?id=" + id;
+  }
+  function buttons() {
+    return '<div class="stack"><a class="btn main" href="' + openLink() + '">Pinara\'da aç</a>' +
+      '<a class="btn alt" href="' + APK + '">⬇ Pinara\'yı indir (Android)</a></div>';
+  }
+  function privatePage() {
+    card.innerHTML = '<div style="font-size:42px">📍</div><h1>Bir Pinara mekanı</h1>' +
+      '<p class="muted">Bu mekanın ayrıntıları yalnızca Pinara\'da, arkadaşlarına görünür.</p>' + buttons();
+  }
+  if (!/^[0-9a-f-]{36}$/.test(id)) { privatePage(); } else {
+    fetch(SUPA + "/rest/v1/rpc/semt_public_place", {
+      method: "POST", headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify({ p_id: id })
+    }).then(function (r) { return r.json(); }).then(function (p) {
+      if (!p || !p.ok) { privatePage(); return; }
+      var c = CATS[p.cat] || ["📍", ""];
+      var area = (p.area || []).filter(function (x) { return x; }).reverse().join(" · ");
+      document.title = p.name + " · Pinara";
+      card.innerHTML =
+        '<div class="cat">' + c[0] + " " + esc(c[1]) + (p.venue ? " · İşletme" : "") + '</div>' +
+        '<h1>' + esc(p.name) + '</h1>' +
+        '<p class="muted">' + esc(area) + (p.hours ? " · " + esc(p.hours) : "") + '</p>' +
+        (p.stars ? '<p><span class="stars">★ ' + esc(p.stars) + '</span> <span class="muted">· ' + esc(p.reviews) + ' öneri</span></p>'
+                 : (p.reviews ? '<p class="muted">' + esc(p.reviews) + ' öneri</p>' : "")) +
+        '<div id="map"></div>' + buttons() +
+        '<p class="muted" style="margin-top:14px">Kimin önerdiğini Pinara\'da arkadaşların görür.</p>';
+      var pos = p.pos || [0, 0];
+      var m = L.map("map", { zoomControl: false, attributionControl: true }).setView(pos, 16);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap katkıcıları" }).addTo(m);
+      L.circleMarker(pos, { radius: 11, color: "#fff", weight: 3, fillColor: "#0B7F86", fillOpacity: 1 }).addTo(m);
+    }).catch(function () { privatePage(); });
+  }
+</script>
+</body>
+</html>

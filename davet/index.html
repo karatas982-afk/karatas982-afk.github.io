@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinara'ya davet edildin</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230B7F86'/%3E%3Cstop offset='1' stop-color='%231F4E8C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='108' height='108' rx='26' fill='url(%23g)'/%3E%3Cpath fill='%23fff' d='M54,25c-11.9,0 -21.5,9.4 -21.5,21.1c0,15.8 21.5,36.4 21.5,36.4s21.5,-20.6 21.5,-36.4C75.5,34.4 65.9,25 54,25z'/%3E%3Ccircle cx='54' cy='46.5' r='8.5' fill='%23EE8A2A'/%3E%3C/svg%3E">
+<style>
+  :root { --teal:#0B7F86; --navy:#1F4E8C; --orange:#EE8A2A; --ink:#13202B; --soft:#5A6878; --bg:#F3F6F7; --card:#fff; --line:#E1E7EA; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#EEF3F5; --soft:#A2B0BB; --bg:#0C1622; --card:#152230; --line:#22344A; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
+  a { color: var(--teal); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 18px 0; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:23px; text-decoration:none; color:var(--ink); letter-spacing:-0.02em; }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:16px; font-weight:700; font-size:17px; text-decoration:none; border:0; cursor:pointer; }
+  .btn.main { background: var(--teal); color:#fff; box-shadow: 0 12px 26px -12px rgba(11,127,134,.7); }
+  .btn.alt { background: var(--card); color: var(--ink); border:1px solid var(--line); }
+  .muted { color: var(--soft); font-size: 14px; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 24px; padding: 22px; }
+  footer { padding: 30px 0 50px; color: var(--soft); font-size: 14px; border-top:1px solid var(--line); margin-top: 20px; }
+  footer a { margin-right: 16px; }
+  .box { max-width: 460px; margin: 20px auto 40px; text-align:center; }
+  h1 { font-size: 30px; letter-spacing:-0.02em; margin: 14px 0 8px; }
+  .code { font: 700 30px/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 4px; background: var(--card); border:1px dashed var(--line); border-radius: 16px; padding: 14px; margin: 18px 0; }
+  .stack { display:grid; gap:10px; margin-top: 18px; }
+  .btn { justify-content:center; }
+</style>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="/"><svg width="40" height="40" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B7F86"/><stop offset="1" stop-color="#1F4E8C"/></linearGradient></defs><rect width="108" height="108" rx="26" fill="url(#lg)"/><path fill="#fff" d="M54,25c-11.9,0 -21.5,9.4 -21.5,21.1c0,15.8 21.5,36.4 21.5,36.4s21.5,-20.6 21.5,-36.4C75.5,34.4 65.9,25 54,25z"/><circle cx="54" cy="46.5" r="8.5" fill="#EE8A2A"/></svg> Pinara</a></header>
+<main class="wrap">
+  <div class="box card">
+    <div style="font-size:46px">🤝</div>
+    <h1>Pinara'ya davet edildin</h1>
+    <p class="muted">Bir arkadaşın seni Pinara'ya çağırıyor. Uygulamada linki açtığında doğrudan arkadaş olursunuz.</p>
+    <div class="code" id="code">— — — —</div>
+    <div class="stack">
+      <a class="btn main" id="open" href="#">Pinara'da aç</a>
+      <a class="btn alt" href="https://github.com/karatas982-afk/karatas982-afk.github.io/releases/latest/download/Pinara.apk">⬇ Pinara'yı indir (Android)</a>
+    </div>
+    <p class="muted" style="margin-top:16px">Pinara yüklü değilse önce indir, giriş yap; sonra <b>Profil › Arkadaş ekle › Davet linki ve QR kod</b> ekranında bu kodu gir.</p>
+  </div>
+</main>
+<footer class="wrap">
+  <a href="/gizlilik.html">Gizlilik politikası</a>
+  <a href="/kosullar.html">Kullanım koşulları</a>
+  <a href="mailto:karatas982@gmail.com">İletişim: karatas982@gmail.com</a>
+  <p>© 2026 Pinara</p>
+</footer>
+<script>
+  var k = (new URLSearchParams(location.search).get("k") || "").toUpperCase().replace(/[^A-Z2-9]/g, "").slice(0, 8);
+  var codeEl = document.getElementById("code"), open = document.getElementById("open");
+  if (k.length === 8) {
+    codeEl.textContent = k.slice(0, 4) + " " + k.slice(4);
+    var fallback = encodeURIComponent(location.href.split("#")[0]);
+    open.href = /Android/i.test(navigator.userAgent)
+      ? "intent://davet?k=" + k + "#Intent;scheme=pinara;package=com.semt.app;end"
+      : "pinara://davet?k=" + k;
+  } else {
+    codeEl.textContent = "Kod bulunamadı";
+    open.style.display = "none";
+  }
+</script>
+</body>
+</html>
